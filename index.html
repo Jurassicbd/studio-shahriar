@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Alex Rivera – Selected Work</title>
+<title>Studio Shahriar – Selected Work</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#F4F5F8;--muted:#A9AEBB;--line:rgba(255,255,255,.4);--bg:#0B0C10;--accent:#FF7A3D;--gut:clamp(18px,4vw,44px);--font:"Work Sans","Helvetica Neue",Arial,sans-serif;color-scheme:dark;
+:root{--ink:#F4F5F8;--muted:#A9AEBB;--line:rgba(140,190,255,.4);--bg:#0B0C10;--accent:#2F8CFF;--light:#9CCBFF;--gut:clamp(18px,4vw,44px);--font:"Work Sans","Helvetica Neue",Arial,sans-serif;color-scheme:dark;
   --w:clamp(130px,min(21vw,calc((100dvh - 300px) / 1.55)),300px)}
 *,*::before,*::after{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--bg);color:var(--ink);font:400 1rem/1.5 var(--font)}
@@ -17,8 +17,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
 .bg{position:fixed;inset:0;z-index:0;overflow:hidden}
-.bg img{position:absolute;inset:-10%;width:120%;height:120%;object-fit:cover;filter:blur(48px) brightness(.2) saturate(1.1);opacity:0;transition:opacity 1.2s}
-.bg img.on{opacity:1}
+.bg canvas{position:absolute;inset:-15%;width:130%;height:130%;filter:blur(60px) brightness(.4)}
 
 /* top bar: hidden at first, lines draw after 2s, then the text rises in */
 header{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px var(--gut)}
@@ -29,20 +28,20 @@ header{position:relative;z-index:5;display:flex;align-items:center;justify-conte
 .mask{display:inline-block;overflow:hidden;vertical-align:bottom}
 .rv{display:inline-block;transform:translateY(115%);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes rise{to{transform:none}}
-.logo{font-weight:800;font-size:1.05rem;letter-spacing:-.01em;text-decoration:none;line-height:1.5}
+.logo{font-weight:800;font-size:1.05rem;letter-spacing:-.01em;text-decoration:none;line-height:1.5;color:var(--light)}
 .logo .rv{animation-delay:3.1s}
 nav{display:flex;gap:clamp(20px,4vw,44px);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
-nav button{position:relative;background:none;border:0;padding:0;letter-spacing:inherit;text-transform:inherit;font-size:inherit;line-height:1.7}
-nav button:nth-child(1) .rv{animation-delay:3.6s}
-nav button:nth-child(2) .rv{animation-delay:3.8s}
-nav button[aria-current="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--ink);transform-origin:left;animation:draw .6s 4.3s both}
+nav a{position:relative;color:inherit;text-decoration:none;line-height:1.7}
+nav a:nth-child(1) .rv{animation-delay:3.6s}
+nav a:nth-child(2) .rv{animation-delay:3.8s}
+nav a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--accent);transform-origin:left;animation:draw .6s 4.3s both}
 
 .stage{position:relative;z-index:2;flex:1;min-height:0;perspective:1400px;touch-action:none;user-select:none}
 .card{position:absolute;left:50%;top:50%;width:var(--w);aspect-ratio:3/4;padding:0;border:0;border-radius:6px;overflow:hidden;background:#111;
   transform:translate(-50%,-50%) translateX(calc(var(--x) * var(--w))) translateZ(calc(var(--ad) * -110px)) rotateY(calc(var(--d) * -22deg)) scale(var(--s));
   opacity:calc(1 - var(--ad) * .22);transition:transform .9s cubic-bezier(.22,.8,.2,1),opacity .7s;box-shadow:0 30px 70px rgba(0,0,0,.55)}
 .card img,.card video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.card .tag{position:absolute;right:12px;top:12px;border:1px solid rgba(255,255,255,.6);padding:3px 12px;font-size:.72rem;letter-spacing:.04em;opacity:0;transition:opacity .5s .3s}
+.card .tag{position:absolute;right:12px;top:12px;border:1px solid rgba(255,255,255,.6);padding:2px 8px;font-size:.48rem;letter-spacing:.04em;opacity:0;transition:opacity .5s .3s}
 .card.active .tag{opacity:1}
 .card:not(.active)::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28)}
 .card[data-hide="1"]{visibility:hidden;pointer-events:none}
@@ -54,26 +53,18 @@ nav button[aria-current="true"]::after{content:"";position:absolute;left:0;right
 .arrow svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 
 /* big heading under the cards */
-.big{position:relative;z-index:4;margin:0;padding:6px var(--gut) 0;text-align:center;font-weight:800;text-transform:uppercase;font-size:clamp(1.8rem,6.4vw,5.6rem);line-height:1.02;letter-spacing:.01em;min-height:1.1em;text-shadow:0 6px 40px rgba(0,0,0,.5)}
+.big{position:relative;z-index:4;margin:0;padding:6px var(--gut) 0;text-align:center;font-weight:800;text-transform:uppercase;font-size:clamp(.9rem,3.2vw,2.8rem);line-height:1.02;letter-spacing:.01em;min-height:1.1em;text-shadow:0 6px 40px rgba(0,0,0,.5)}
 .big .w{display:inline-block;white-space:nowrap}
 .big .l{display:inline-block}
 .big.in .l{animation:up .75s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 24ms)}
 @keyframes up{from{opacity:0;transform:translateY(45%)}to{opacity:1;transform:none}}
 
-footer{position:relative;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:16px var(--gut) 20px;color:var(--muted);font-size:.85rem}
+footer{position:relative;z-index:5;display:flex;justify-content:center;padding:16px var(--gut) 20px;color:var(--muted);font-size:.85rem}
 .dots{display:flex;gap:8px}
 .dots button{width:38px;height:3px;border:0;border-radius:3px;background:rgba(255,255,255,.2);padding:0;position:relative;overflow:hidden}
-.dots button::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.dots button::after{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left}
 .dots button.run::after{animation:fill 7s linear forwards}
 @keyframes fill{to{transform:scaleX(1)}}
-.count{font-variant-numeric:tabular-nums}
-
-.ov{position:fixed;inset:0;z-index:500;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.62);backdrop-filter:blur(6px)}
-.ov[hidden]{display:none}
-.panel{background:#14161d;border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:clamp(24px,5vw,44px);max-width:min(92vw,560px)}
-.panel h2{margin:0 0 12px;font-size:1.8rem;letter-spacing:-.02em}
-.panel p{color:var(--muted);margin:0 0 1em}
-.panel .close{background:none;border:1.5px solid rgba(255,255,255,.2);border-radius:99px;padding:9px 22px}
 
 /* custom cursor (mouse devices only) */
 .cur{display:none}
@@ -81,28 +72,29 @@ footer{position:relative;z-index:5;display:grid;grid-template-columns:1fr auto 1
   *{cursor:none!important}
   .cur{display:block;position:fixed;left:0;top:0;pointer-events:none;z-index:1000;transition:opacity .3s}
   .cur.off{opacity:0}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
-  .ring{width:40px;height:40px;border:1.5px solid rgba(255,255,255,.75);border-radius:50%;display:grid;place-items:center;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;
+  .dot{width:5.33px;height:5.33px;border-radius:50%;background:var(--accent)}
+  .ring{width:26.67px;height:26.67px;border:1.5px solid var(--accent);border-radius:50%;display:grid;place-items:center;font-size:1.6rem;line-height:1;font-weight:700;color:transparent;-webkit-text-stroke:1px #fff;
     transition:width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s,opacity .3s}
-  .ring.hover{width:78px;height:78px;background:rgba(255,122,61,.22);border-color:var(--accent)}
+  .ring.hover{width:52px;height:52px;background:rgba(47,140,255,.22);border-color:var(--accent)}
 }
 
 @media (max-width:700px){
   nav{gap:22px}
+  .dots{gap:4px}.dots button{width:22px}
   :root{--w:clamp(130px,min(50vw,calc((100dvh - 300px) / 1.55)),240px)}
   .arrow{width:42px;height:42px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.rv,.ln{transform:none!important}nav button[aria-current="true"]::after{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.rv,.ln{transform:none!important}nav a[aria-current="page"]::after{transform:none}}
 </style>
 </head>
 <body>
-<div class="bg" id="bg" aria-hidden="true"></div>
+<div class="bg" aria-hidden="true"><canvas id="bg" width="64" height="48"></canvas></div>
 <header>
   <span class="ln t"></span><span class="ln b"></span>
-  <span class="mask"><a class="logo" href="#"><span class="rv">Alex Rivera</span></a></span>
+  <span class="mask"><a class="logo" href="about/index.html"><span class="rv">Studio Shahriar</span></a></span>
   <nav aria-label="Main">
-    <button aria-current="true"><span class="mask"><span class="rv">Work</span></span></button>
-    <button id="aboutBtn"><span class="mask"><span class="rv">About</span></span></button>
+    <a href="index.html" aria-current="page"><span class="mask"><span class="rv">Landing</span></span></a>
+    <a href="works/index.html"><span class="mask"><span class="rv">Works</span></span></a>
   </nav>
 </header>
 
@@ -113,19 +105,8 @@ footer{position:relative;z-index:5;display:grid;grid-template-columns:1fr auto 1
 <h1 class="big in" id="big" aria-live="polite"></h1>
 
 <footer>
-  <span class="count" id="count"></span>
   <div class="dots" id="dots"></div>
-  <span></span>
 </footer>
-
-<div class="ov" id="about" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden>
-  <div class="panel">
-    <h2 id="aboutTitle">About</h2>
-    <p>I’m Alex, an independent designer based in Dhaka. I make product visuals, brand identities, and interfaces for startups and studios.</p>
-    <p>Currently booking projects for January. Say hello at hello@alexrivera.design.</p>
-    <button class="close" id="closeAbout">Close</button>
-  </div>
-</div>
 
 <div class="cur ring" id="ring" aria-hidden="true"></div>
 <div class="cur dot" id="dot" aria-hidden="true"></div>
@@ -136,28 +117,28 @@ footer{position:relative;z-index:5;display:grid;grid-template-columns:1fr auto 1
 // "src" can be an .mp4/.webm loop (best) or a .gif/.jpg/.png.  "poster" is a still image shown while a video loads
 // and as the blurred background (use a .jpg; for images you can leave it out).
 const items=[
- {title:"Product Animation 1",tag:"#Motion",  src:"assets/work-1.mp4",poster:"assets/work-1.jpg"},
- {title:"Product Animation 2",tag:"#Interior",src:"assets/work-2.mp4",poster:"assets/work-2.jpg"},
- {title:"Product Animation 3",tag:"#Product", src:"assets/work-3.mp4",poster:"assets/work-3.jpg"},
- {title:"Product Animation 4",tag:"#Product", src:"assets/work-4.mp4",poster:"assets/work-4.jpg"},
- {title:"Stormy Ocean",tag:"#Environment",src:"assets/work-5.mp4",poster:"assets/work-5.jpg"},
- {title:"Honeycomb Animation",tag:"#Motion",src:"assets/work-6.mp4",poster:"assets/work-6.jpg"},
- {title:"Product Animation Gig",tag:"#Product",src:"assets/work-7.mp4",poster:"assets/work-7.jpg"},
- {title:"Random Animation",tag:"#Abstract",src:"assets/work-8.mp4",poster:"assets/work-8.jpg"},
- {title:"Final Animation",tag:"#Motion",src:"assets/work-9.mp4",poster:"assets/work-9.jpg"},
- {title:"Google Earth Clip",tag:"#Geospatial",src:"assets/work-10.mp4",poster:"assets/work-10.jpg"}
+ {title:"Honey Fluid Simulation",tag:"#Physics Sim",  src:"assets/work-1.mp4",poster:"assets/work-1.jpg"},
+ {title:"keyboard Product Animation",tag:"#Motion Graphics",src:"assets/work-2.mp4",poster:"assets/work-2.jpg"},
+ {title:"A Compilation of My Animated Explainers",tag:"#Motion Graphics", src:"assets/work-3.mp4",poster:"assets/work-3.jpg"},
+ {title:"Pwnisher 3D Render Challenge",tag:"#Character", src:"assets/work-4.mp4",poster:"assets/work-4.jpg"},
+ {title:"Map Animation of Northernmost City",tag:"#Geospatial",src:"assets/work-5.mp4",poster:"assets/work-5.jpg"},
+ {title:"Exploded View of a Key",tag:"#Motion Graphics",src:"assets/work-6.mp4",poster:"assets/work-6.jpg"},
+ {title:"Google Earth Animation of Manhattan",tag:"#Geospatial",src:"assets/work-7.mp4",poster:"assets/work-7.jpg"},
+ {title:"Apple Vision Pro Product Animation",tag:"#Motion Graphics",src:"assets/work-8.mp4",poster:"assets/work-8.jpg"},
+ {title:"Britain or UK Map Animation with Terrain",tag:"#Geospatial",src:"assets/work-9.mp4",poster:"assets/work-9.jpg"},
+ {title:"A 3 Axis Gimbal Product Animation",tag:"#Motion Graphics",src:"assets/work-10.mp4",poster:"assets/work-10.jpg"}
 ];
 items.forEach(it=>it.name=it.title.toUpperCase());
 const AUTO=7000;
 const stage=document.getElementById('stage'),bg=document.getElementById('bg'),dots=document.getElementById('dots'),
-  big=document.getElementById('big'),count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('next');
-let index=1,dir=1,auto;                 // start on a middle card
+  big=document.getElementById('big'),prev=document.getElementById('prev'),next=document.getElementById('next');
+let index=Math.random()<.5?4:5,dir=1,auto;   // start on the 5th or 6th card
 const cards=items.map((it,i)=>{
   const b=document.createElement('button');b.className='card';b.setAttribute('aria-label',it.name);
   const vid=/\.(mp4|webm)$/i.test(it.src);
   b.innerHTML=(vid?'<video src="'+it.src+'" poster="'+(it.poster||'')+'" muted loop autoplay playsinline preload="auto"></video>':'<img alt="" src="'+it.src+'">')+'<span class="tag">'+it.tag+'</span>';
   b.onclick=()=>go(i);stage.appendChild(b);
-  const g=document.createElement('img');g.src=it.poster||it.src;g.alt='';bg.appendChild(g);
+  it.still=new Image();it.still.src=it.poster||it.src;
   const d=document.createElement('button');d.setAttribute('aria-label','Show '+it.name);d.onclick=()=>go(i);dots.appendChild(d);
   return b;
 });
@@ -170,17 +151,15 @@ function render(){
     c.style.setProperty('--s',Math.max(.6,1.16-.21*ad).toFixed(3));   // centre bigger, ends smaller
     c.style.zIndex=10-ad;c.classList.toggle('active',i===index);
     c.dataset.hide=ad>2.6?1:0;const v=c.querySelector('video');if(v){ad>2.6?v.pause():v.play().catch(()=>{})}c.tabIndex=i===index?0:-1;
-    c.dataset.cur=d>0?'Next':d<0?'Prev':'';
+    c.dataset.cur=i+1;
   });
 }
 function sync(){
-  [...bg.children].forEach((g,i)=>g.classList.toggle('on',i===index));
   [...dots.children].forEach((d,i)=>{d.setAttribute('aria-current',i===index);d.classList.remove('run')});
   const run=dots.children[index];void run.offsetWidth;run.classList.add('run');
   big.classList.remove('in');
   let n=0;big.innerHTML=items[index].name.split(' ').map(w=>'<span class="w">'+[...w].map(ch=>'<span class="l" style="--i:'+(n++)+'">'+ch+'</span>').join('')+'</span>').join(' ');
   void big.offsetWidth;big.classList.add('in');
-  count.textContent=String(index+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0');
   prev.disabled=index===0;next.disabled=index===items.length-1;
 }
 function schedule(){
@@ -199,16 +178,10 @@ prev.onclick=()=>go(index-1);next.onclick=()=>go(index+1);
 addEventListener('keydown',e=>{
   if(e.key==='ArrowRight')go(index+1);
   if(e.key==='ArrowLeft')go(index-1);
-  if(e.key==='Escape')closeAbout();
 });
 let sx=null;
 stage.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')sx=e.clientX});
 stage.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)go(index+(dx<0?1:-1))});
-
-const ov=document.getElementById('about'),aboutBtn=document.getElementById('aboutBtn'),closeBtn=document.getElementById('closeAbout');
-function closeAbout(){if(!ov.hidden){ov.hidden=true;aboutBtn.focus()}}
-aboutBtn.onclick=()=>{ov.hidden=false;closeBtn.focus()};
-closeBtn.onclick=closeAbout;ov.addEventListener('click',e=>{if(e.target===ov)closeAbout()});
 
 // custom cursor: dot follows instantly, ring trails; ring grows over clickable things
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
@@ -230,7 +203,16 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
   });
   document.documentElement.addEventListener('mouseleave',()=>{dot.classList.add('off');ring.classList.add('off')});
 }
+// live background: the centre card's media, fading softly between items
+const ctx=bg.getContext('2d');
+(function paint(){
+  const m=cards[index].querySelector('video,img'),src=m.tagName==='VIDEO'&&m.readyState<2?items[index].still:m;
+  const w=src.videoWidth||src.naturalWidth,h=src.videoHeight||src.naturalHeight;
+  if(w&&h){const k=Math.max(bg.width/w,bg.height/h);ctx.globalAlpha=.08;ctx.drawImage(src,(bg.width-w*k)/2,(bg.height-h*k)/2,w*k,h*k)}
+  requestAnimationFrame(paint);
+})();
 sync();render();schedule();
+
 </script>
 </body>
 </html>
