@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About – Studio Shahriar</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#F4F5F8;--muted:#A9AEBB;--line:rgba(140,190,255,.4);--bg:#0B0C10;--accent:#2F8CFF;--light:#9CCBFF;--gut:clamp(18px,4vw,44px);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 1rem/1.6 "Work Sans","Helvetica Neue",Arial,sans-serif;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+/* top bar: hidden at first, lines draw after 2s, then the text rises in */
+header{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px var(--gut)}
+.ln{position:absolute;left:var(--gut);right:var(--gut);height:1px;background:var(--line)}
+.ln.t{top:0;transform-origin:left;animation:draw 1.3s 2s cubic-bezier(.65,0,.25,1) both}
+.ln.b{bottom:0;transform-origin:right;animation:draw 1.3s 2.3s cubic-bezier(.65,0,.25,1) both}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.mask{display:inline-block;overflow:hidden;vertical-align:bottom}
+.rv{display:inline-block;transform:translateY(115%);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{transform:none}}
+.logo{font-weight:800;font-size:1.05rem;letter-spacing:-.01em;text-decoration:none;line-height:1.5;color:var(--light)}
+.logo .rv{animation-delay:3.1s}
+nav{display:flex;gap:clamp(20px,4vw,44px);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+nav a{position:relative;color:inherit;text-decoration:none;line-height:1.7}
+nav a:nth-child(1) .rv{animation-delay:3.6s}
+nav a:nth-child(2) .rv{animation-delay:3.8s}
+nav a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--accent);transform-origin:left;animation:draw .6s 4.3s both}
+
+nav a:nth-child(3) .rv{animation-delay:4s}
+@media (max-width:400px){header{gap:10px}nav{gap:12px!important;letter-spacing:.04em!important}.logo{font-size:.95rem!important}}
+
+main{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:clamp(36px,7vh,80px) var(--gut)}
+.intro{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(28px,6vw,72px);align-items:center}
+.intro img{width:100%;height:auto;display:block}
+h1{margin:0 0 16px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;font-weight:800;text-transform:uppercase}
+.intro p{max-width:56ch;color:var(--muted)}
+h2{margin:clamp(56px,9vh,96px) 0 24px;font-size:1.5rem}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
+figure{margin:0;border-top:1px solid var(--line);padding-top:20px}
+.note{width:30px;height:30px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+blockquote{margin:12px 0 16px}
+figcaption{color:var(--muted);font-size:.85rem}figcaption b{color:var(--light)}
+footer{display:flex;justify-content:center;gap:14px;margin:0 var(--gut);padding:22px 0 26px;border-top:1px solid var(--line)}
+footer a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--light);transition:background .2s}
+footer a:hover{background:rgba(47,140,255,.22)}
+footer svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media (max-width:700px){.intro,.reviews{grid-template-columns:1fr}.intro{text-align:center}.intro img{max-width:260px;margin:0 auto}.intro p{margin-inline:auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.rv,.ln,nav a[aria-current="page"]::after{transform:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <span class="ln t"></span><span class="ln b"></span>
+  <span class="mask"><a class="logo" href="index.html"><span class="rv">Studio Shahriar</span></a></span>
+  <nav aria-label="Main">
+    <a href="../index.html"><span class="mask"><span class="rv">Landing</span></span></a>
+    <a href="../geospatial/index.html"><span class="mask"><span class="rv">Work</span></span></a>
+    <a href="index.html" aria-current="page"><span class="mask"><span class="rv">About</span></span></a>
+  </nav>
+</header>
+
+<main>
+  <section class="intro">
+    <img src="dp.png" alt="Portrait of Shahriar smiling">
+    <div>
+      <h1>Hi, I’m Shahriar</h1>
+      <!-- Edit your description here -->
+      <p>Studio Shahriar is an independent design studio based in Dhaka. I make geospatial map animations, motion graphics and product visuals for startups and studios.</p>
+      <p>Have a place, product or idea that needs to move? Find me through the links below.</p>
+    </div>
+  </section>
+
+  <h2>What clients say</h2>
+  <!-- Replace the three reviews below -->
+  <section class="reviews">
+    <figure>
+      <svg class="note" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H10l-5 4v-4H4z"/><path d="M8 9h8M8 12.500h5"/></svg>
+      <blockquote>Placeholder review 1. Replace this with what your client said about the project.</blockquote>
+      <figcaption><b>Client name 1</b><br>Role, company</figcaption>
+    </figure>
+    <figure>
+      <svg class="note" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H10l-5 4v-4H4z"/><path d="M8 9h8M8 12.500h5"/></svg>
+      <blockquote>Placeholder review 2. Replace this with what your client said about the project.</blockquote>
+      <figcaption><b>Client name 2</b><br>Role, company</figcaption>
+    </figure>
+    <figure>
+      <svg class="note" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H10l-5 4v-4H4z"/><path d="M8 9h8M8 12.500h5"/></svg>
+      <blockquote>Placeholder review 3. Replace this with what your client said about the project.</blockquote>
+      <figcaption><b>Client name 3</b><br>Role, company</figcaption>
+    </figure>
+  </section>
+</main>
+
+<!-- Social links: change each href="#" and swap the svg icon -->
+<footer>
+    <a href="#" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.6-5.6l-1.5 1.5M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.600 5.600l1.500-1.500"/></svg></a>
+    <a href="#" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.6-5.6l-1.5 1.5M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.600 5.600l1.500-1.500"/></svg></a>
+    <a href="#" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.6-5.6l-1.5 1.5M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.600 5.600l1.500-1.500"/></svg></a>
+    <a href="#" aria-label="Behance" title="Behance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.6-5.6l-1.5 1.5M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.600 5.600l1.500-1.500"/></svg></a>
+</footer>
+</body>
+</html>
