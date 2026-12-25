@@ -42,6 +42,22 @@ figure{margin:0;border-top:1px solid var(--line);padding-top:20px}
 .note{width:30px;height:30px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 blockquote{margin:12px 0 16px}
 figcaption{color:var(--muted);font-size:.85rem}figcaption b{color:var(--light)}
+.who{display:flex;align-items:center;gap:10px}
+.flag{flex:none;width:24px;height:24px;border-radius:50%;overflow:hidden;border:1px solid var(--line)}
+.flag img{display:block;width:100%;height:100%;object-fit:cover}
+.companies{display:flex;flex-wrap:wrap;gap:20px 44px;margin:0;padding:0;list-style:none}
+.companies a{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;font-weight:500}
+.companies a:hover{color:var(--light)}
+.companies img{width:40px;height:40px;object-fit:contain;border-radius:8px;border:1px solid var(--line)}
+.contact{margin-top:clamp(56px,9vh,96px);text-align:center}
+.btn{font:700 1rem "Work Sans",Arial,sans-serif;color:#05101f;background:var(--accent);border:0;border-radius:999px;padding:12px 28px;cursor:pointer}
+.btn:hover{background:var(--light)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--light);outline-offset:3px}
+form{display:grid;gap:8px;max-width:460px;margin:24px auto 0;text-align:left}
+form[hidden]{display:none}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+textarea{min-height:120px;resize:vertical}
+form .btn{justify-self:start}
 footer{display:flex;justify-content:center;gap:14px;margin:0 var(--gut);padding:22px 0 26px;border-top:1px solid var(--line)}
 footer a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--light);transition:background .2s}
 footer a:hover{background:rgba(47,140,255,.22)}
@@ -63,42 +79,74 @@ footer svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;s
 
 <main>
   <section class="intro">
-    <img src="dp.png" alt="Portrait of Shahriar smiling">
+    <img src="dp.jpg" alt="Portrait of Shahriar smiling">
     <div>
       <h1>Hi, I’m Shahriar</h1>
       <!-- Edit your description here -->
-      <p>Studio Shahriar is an independent design studio based in Dhaka. I make geospatial map animations, motion graphics and product visuals for startups and studios.</p>
+      <p>Studio Shahriar is the reflection of my passion, dedication and hard work throughout the year that I've put into it. I am an independent creator. I make or made geospatial map animations, motion graphics and product visuals for startups and small businesses. I am experienced with software like Blender, Premier Pro, Photoshop, After Effects, QGIS and Google Earth Suite</p>
       <p>Have a place, product or idea that needs to move? Find me through the links below.</p>
     </div>
   </section>
 
   <h2>What clients say</h2>
-  <!-- Replace the three reviews below -->
+  <!-- Client reviews -->
   <section class="reviews">
     <figure>
       <svg class="note" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H10l-5 4v-4H4z"/><path d="M8 9h8M8 12.500h5"/></svg>
-      <blockquote>Placeholder review 1. Replace this with what your client said about the project.</blockquote>
-      <figcaption><b>Client name 1</b><br>Role, company</figcaption>
+      <blockquote>“Shahriar did great job in challenging project, and being patient when I wanted to change the rope, his cooperation is excellent. He added moving curtain, which was not required, but I liked it and it looks more interesting. Thank you!”</blockquote>
+      <figcaption class="who"><span class="flag"><img src="flag1.png" alt="Flag of Australia" onerror="this.remove()"></span><span><b>Diana</b><br>5.0 / 5 <span aria-hidden="true">★</span></span></figcaption>
     </figure>
     <figure>
       <svg class="note" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H10l-5 4v-4H4z"/><path d="M8 9h8M8 12.500h5"/></svg>
-      <blockquote>Placeholder review 2. Replace this with what your client said about the project.</blockquote>
-      <figcaption><b>Client name 2</b><br>Role, company</figcaption>
+      <blockquote>“From start to finish, I was pleased with the final product, and it was delivered in a short time. I would do more projects with him, and recommend him highly.”</blockquote>
+      <figcaption class="who"><span class="flag"><img src="flag2.png" alt="Flag of United States" onerror="this.remove()"></span><span><b>Andy Kirke</b><br>4.7 / 5 <span aria-hidden="true">★</span></span></figcaption>
     </figure>
     <figure>
       <svg class="note" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H10l-5 4v-4H4z"/><path d="M8 9h8M8 12.500h5"/></svg>
-      <blockquote>Placeholder review 3. Replace this with what your client said about the project.</blockquote>
-      <figcaption><b>Client name 3</b><br>Role, company</figcaption>
+      <blockquote>“I really liked working with Shariar, he understood what I needed and even came up with some additional solutions for the scene. He is really helpfull and will definetely come back for more work. Language is not a border with Shariar”</blockquote>
+      <figcaption class="who"><span class="flag"><img src="flag3.png" alt="Flag of Costa Rica" onerror="this.remove()"></span><span><b>Esson</b><br>4.3 / 5 <span aria-hidden="true">★</span></span></figcaption>
     </figure>
+  </section>
+
+  <h2>Companies I’ve worked with</h2>
+    <ul class="companies">
+    <li><a href="https://www.cheaplandfarm.com/" target="_blank" rel="noopener"><img src="company1.png" alt="">CheapLandFarm</a></li>
+    <li><a href="https://www.tosoo.ch/" target="_blank" rel="noopener"><img src="company2.png" alt="">Tosoo</a></li>
+    <li><a href="https://dbianco.com.au/" target="_blank" rel="noopener"><img src="company3.png" alt="">D Bianco</a></li>
+  </ul>
+
+  <section class="contact">
+    <button class="btn" type="button" id="open" aria-expanded="false" aria-controls="form">Contact me</button>
+    <form id="form" hidden>
+      <input type="hidden" name="access_key" value="acb87f24-1c58-444a-a4cf-b0011824dee2">
+      <label for="email">Your email</label>
+      <input id="email" name="email" type="email" maxlength="200" required>
+      <label for="msg">Message</label>
+      <textarea id="msg" name="message" maxlength="3000" required></textarea>
+      <button class="btn" type="submit">Send message</button>
+      <p id="status" role="status"></p>
+    </form>
   </section>
 </main>
 
-<!-- Social links: change each href="#" and swap the svg icon -->
+<!-- Social links: replace each placeholder URL -->
 <footer>
-    <a href="#" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.6-5.6l-1.5 1.5M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.600 5.600l1.500-1.500"/></svg></a>
-    <a href="#" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.6-5.6l-1.5 1.5M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.600 5.600l1.500-1.500"/></svg></a>
-    <a href="#" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.6-5.6l-1.5 1.5M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.600 5.600l1.500-1.500"/></svg></a>
-    <a href="#" aria-label="Behance" title="Behance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.6-5.6l-1.5 1.5M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.600 5.600l1.500-1.500"/></svg></a>
+    <a href="https://www.linkedin.com/in/shazzadshahriar/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10v8M6 6v.1M11 18v-8M11 13.500c0-4.500 7-4.500 7 0V18"/></svg></a>
+    <a href="https://www.facebook.com/shazzadshahriar.fb" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h-1.500a3.500 3.500 0 0 0-3.500 3.500V20M7 12h7"/></svg></a>
+    <a href="https://www.instagram.com/std.shahriar/" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.500"/><path d="M16.500 7.500v.01"/></svg></a>
+    <a href="https://www.fiverr.com/s/9dNpyAK" aria-label="Fiverr" title="Fiverr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" style="fill:currentColor;stroke:none;font:800 14px Arial">fi</text></svg></a>
 </footer>
+<script>
+const b=document.getElementById('open'),f=document.getElementById('form'),st=document.getElementById('status');
+b.onclick=()=>{f.hidden=!f.hidden;b.setAttribute('aria-expanded',!f.hidden);if(!f.hidden)f.email.focus()};
+f.onsubmit=async e=>{
+  e.preventDefault();st.textContent='Sending…';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:new URLSearchParams(new FormData(f))});
+    if(!r.ok)throw 0;
+    f.reset();st.textContent='Message sent. Thank you!';
+  }catch{st.textContent='Message not sent. Please try again later.'}
+};
+</script>
 </body>
 </html>
